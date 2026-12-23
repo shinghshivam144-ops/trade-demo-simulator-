@@ -13,6 +13,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract Android project
+        run: |
+          zipfile=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
+          unzip -o "$zipfile" -d .
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
